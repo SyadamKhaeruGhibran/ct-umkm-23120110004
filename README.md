@@ -7,11 +7,11 @@
 
 ## 1. Identitas
 
-Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membukanya tanpa undangan. Nama lengkap tidak perlu ditulis di sini karena sudah ada di Edlink.
+Repo ini harus **Public** dengan nama `ct-umkm-23120110004`, supaya dosen bisa membukanya tanpa undangan. Nama lengkap tidak perlu ditulis di sini karena sudah ada di Edlink.
 
 | | |
 |---|---|
-| NIM | `<23120110004>` |
+| NIM | `23120110004` |
 | Nama panggilan (opsional) | `<isi: boleh dikosongkan>` |
 | Repo | `https://github.com/SyadamKhaeruGhibran/ct-umkm-23120110004` |
 
