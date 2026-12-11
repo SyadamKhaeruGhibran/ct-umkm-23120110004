@@ -12,7 +12,7 @@ Repo ini harus **Public** dengan nama `ct-umkm-23120110004`, supaya dosen bisa m
 | | |
 |---|---|
 | NIM | `23120110004` |
-| Nama panggilan (opsional) | `<isi: boleh dikosongkan>` |
+| Nama panggilan (opsional) | `sadam` |
 | Repo | `https://github.com/SyadamKhaeruGhibran/ct-umkm-23120110004` |
 
 ## 2. Kasus
