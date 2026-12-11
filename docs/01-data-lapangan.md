@@ -139,11 +139,11 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+A (narasumber)
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+Data dikumpulkan melalui wawancara langsung secara daring (chat) dengan 3 narasumber nyata dari UMKM bimbingan belajar kecil pada minggu PTS−4: N1 (pemilik/pengelola bimbel, sekitar 5 menit), N2 (guru/tutor bimbel, sekitar 7 menit), dan N3 (orang tua murid, sekitar 5 menit). Sebelum wawancara dimulai, ketiga narasumber telah diberi penjelasan bahwa data digunakan untuk tugas kuliah di repositori publik tanpa mencantumkan nama asli maupun data pribadi, dan seluruhnya memberikan izin tertulis di chat (`Izin: ya (tertulis di chat)`).
 
 ### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
 
@@ -151,58 +151,58 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | Pemilik/pengelola bimbel |
+| Hubungan dengan kasus | Pengelola UMKM bimbingan belajar kecil yang mengatur jadwal, absensi, dan pembayaran SPP murid |
+| Cara dan lama | chat, 5 menit |
+| Izin | ya (tertulis di chat) |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Sekarang jadwal les murid dicatat di mana, dan kapan terakhir kali terjadi jadwal bentrok atau ada sesi yang terlewat? Ceritakan kejadiannya. | Jadwal kelas reguler (Sabtu–Minggu) dan privat dikelola lewat grup WA tiap kelas serta chat WA ke wali murid. Belum pernah terlewat karena ada pengingat H-1 untuk reguler dan H-1 jam untuk privat; perubahan mendadak langsung diinfokan hari itu juga. |
+| 2 | Saat kelas berlangsung kemarin/minggu lalu, bagaimana cara Bapak/Ibu mencatat absensi murid dan di mana catatannya disimpan? | Absensi dicatat ganda: di buku absen pengelola dan di kartu absen yang dipegang masing-masing murid (ditandatangani guru setiap pertemuan untuk pantauan orang tua). |
+| 3 | Bulan lalu, bagaimana cara Bapak/Ibu mencatat & mengingatkan SPP, dan berapa murid yang sempat telat bayar atau lupa tercatat? | SPP umumnya dibayar per pertemuan (yang belum bayar ditandai di buku absen lalu diinfokan ke wali murid). Untuk wali murid yang meminta bayar bulanan via transfer (TF), nominal SPP dihitung dengan mencocokkan buku absen dan kartu absen anak. |
+| 4 | Dari catatan sebulan terakhir, kejadian atau kesalahan pencatatan apa yang paling sering muncul (jadwal, absensi, atau SPP), dan terjadi berapa kali? | Pada pembayaran SPP bulanan via transfer (TF), ada wali murid yang tidak mengirim bukti transfer sehingga pembayarannya terlewat dari catatan. |
+| 5 | Minggu lalu, informasi apa saja yang sempat Bapak/Ibu cari ulang dari buku/chat karena lupa atau datanya tidak langsung ketemu? | Mencari dan menghitung ulang jumlah pertemuan murid dari buku/kartu absen untuk dicocokkan dengan nominal SPP yang dibayarkan. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "Untuk SPP yang melakukan pembayaran via TF per bulan, ada wali murid yang tidak mengirim bukti TF, sehingga terlewat dalam catatan."
 
 #### N2
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Guru/tutor bimbel |
+| Hubungan dengan kasus | Mengelola kegiatan belajar dan mencatat kehadiran serta latihan murid |
+| Cara dan lama | chat, 7 menit |
+| Izin | ya (tertulis di chat) |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Sebelum mengajar minggu ini, lewat mana Bapak/Ibu menerima info jadwal mengajar dan perubahan jadwal (kalau ada)? | Informasi jadwal mengajar dan perubahannya diterima melalui grup WhatsApp. |
+| 2 | Minggu lalu, bagaimana cara Bapak/Ibu mencatat kehadiran murid di kelas, dan apakah ada murid yang lupa terabsen atau salah jadwal? | Kehadiran dicatat manual di buku absen dan kartu absen murid. Minggu lalu tidak ada murid yang salah jadwal karena sudah diinfokan sebelumnya. |
+| 3 | Kapan terakhir kali Bapak/Ibu kesulitan saat merekap absensi murid (misal catatan hilang, dobel, atau lupa kirim ke pengelola)? Apa yang terjadi saat itu? | Sejauh ini pencatatan manual di buku absen dan kartu absen dinilai masih aman dan belum mengalami kendala rekap. |
+| 4 | Selama mengajar bulan lalu, di mana nilai latihan/perkembangan murid dicatat, dan berapa kali orang tua/pengelola menanyakannya ke Bapak/Ibu? | Nilai latihan dicatat setiap pertemuan pada lembar kerja murid (murid yang paham diberi tanda bintang). Perkembangan belajar baru disampaikan ke wali murid tiap semester setelah assessment. |
+| 5 | Kapan terakhir kali ada miskomunikasi antara tutor dan pengelola soal murid yang izin atau pindah jadwal les? Ceritakan kronologinya. | Miskomunikasi jadwal jarang terjadi karena perubahan atau izin murid umumnya dikonfirmasi dan diinfokan lebih dulu sebelum kegiatan dimulai. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "Pencatatan nilai ada di setiap pertemuan saat anak-anak mengerjakan lembar kerja, biasanya anak-anak yang mendapat nilai tinggi atau paham materi akan diberi bintang."
 
 #### N3
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Orang tua murid |
+| Hubungan dengan kasus | Pihak yang memantau jadwal les dan kehadiran anak serta melakukan pembayaran SPP |
+| Cara dan lama | ya, 5 menit |
+| Izin | ya (tertulis di chat) |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Selama sebulan terakhir, lewat apa Ibu/Bapak mengetahui jadwal les anak, dan pernahkah jadwalnya berubah mendadak hingga terlewat? Kapan itu? | Jadwal les selalu diperbarui oleh tutor melalui grup WhatsApp. Selama sebulan terakhir tidak pernah terlewat karena orang tua rutin memantau grup. |
+| 2 | Saat terakhir kali membayar SPP, bagaimana Ibu/Bapak memastikan tagihannya sudah masuk dan tercatat lunas oleh pihak bimbel? | Memastikan pembayaran tercatat lunas dengan mencocokkan (sinkronisasi) kartu iuran milik murid dengan pembukuan milik pengelola. |
+| 3 | Kapan terakhir kali info tagihan SPP terlambat diterima atau ada salah hitung/lupa status bayar? Apa yang Ibu/Bapak lakukan saat itu? | Terjadi bulan lalu: SPP yang seharusnya sudah terbayar perlu dikonfirmasi ulang ke pengelola untuk menyinkronkan kembali kartu iuran murid dengan pembukuan pengelola. |
+| 4 | Dalam sebulan terakhir, hal apa yang paling sering Ibu/Bapak tanyakan lewat chat ke pengelola/tutor karena informasinya belum diterima (misal jadwal, kehadiran, atau nilai anak)? | Hal yang paling sering ditanyakan dalam sebulan terakhir melalui chat adalah mengenai kehadiran anak saat les. |
+| 5 | Saat anak tidak hadir les terakhir kali, bagaimana proses izinnya dan apakah jadwal penggantinya tercatat dengan jelas? | Saat tidak bisa hadir (misalnya berhalangan mengikuti exam yang sudah dijadwalkan), orang tua melapor izin ke tutor, lalu diberikan jadwal pengganti untuk keesokan harinya lengkap dengan jamnya sehingga informasinya cukup jelas. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "Bulan lalu, harusnya sudah terbayar kemudian konfirmasi ke pengelola untuk sinkronisasi kembali kartu iuran dan pembukuannya."
 
 ### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
 
@@ -235,6 +235,6 @@ Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
 
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | Pencatatan absensi dan pembayaran SPP dilakukan secara manual pada dua tempat terpisah (buku/pembukuan pengelola dan kartu absen/iuran murid), sehingga pengelola dan orang tua masih harus melakukan pencocokan ulang saat mengecek status pertemuan maupun pembayaran. | N1, N2, N3 |
+| TA2 | Pada pembayaran SPP bulanan via transfer (TF), ada wali murid yang tidak mengirim bukti transfer sehingga pembayarannya terlewat dalam catatan dan memicu konfirmasi ulang dari orang tua pada bulan lalu. | N1, N3 |
+| TA3 | Penyampaian jadwal les dan jadwal pengganti lewat WhatsApp berjalan cukup lancar (dengan pengingat H-1 reguler dan H-1 jam privat), namun orang tua masih sering menanyakan kehadiran anak lewat chat dan laporan nilai latihan (sistem bintang di lembar kerja) baru disampaikan tiap semester setelah assessment. | N1, N2, N3 |

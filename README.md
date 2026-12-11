@@ -1,4 +1,4 @@
-# `<isi: nama UMKM>`: `<isi: judul singkat solusi, misalnya "Tiket Servis Digital">`
+# My English Class: `<isi: judul singkat solusi, misalnya "Tiket Servis Digital">`
 
 > [!IMPORTANT]
 > **Isi saat kickoff, lalu jadikan commit pertama kamu.** Bagian yang wajib terisi di commit pertama: **1. Identitas**, **2. Kasus**, dan **3. Data lapangan** (kolom "Rencana" saja). Hapus setiap teks `<isi: ...>` seutuhnya (termasuk tanda `< >`), lalu tulis isianmu sendiri di tempatnya. Bagian lain diisi bertahap sesuai minggu di **Timeline**.
@@ -11,9 +11,9 @@ Repo ini harus **Public** dengan nama `ct-umkm-23120110004`, supaya dosen bisa m
 
 | | |
 |---|---|
-| NIM | `23120110004` |
-| Nama panggilan (opsional) | `sadam` |
-| Repo | `https://github.com/SyadamKhaeruGhibran/ct-umkm-23120110004` |
+| NIM | 23120110004 |
+| Nama panggilan (opsional) | sadam |
+| Repo | https://github.com/SyadamKhaeruGhibran/ct-umkm-23120110004 |
 
 ## 2. Kasus
 
@@ -21,24 +21,24 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 | | |
 |---|---|
-| Nomor kasus | `19` |
-| Jenis UMKM | `Les privat/bimbel kecil` |
-| Kelompok kasus | `Member, tagihan & loyalitas` |
-| Masalah utama (bank kasus) | `Jadwal, absensi & SPP murid berantakan` |
-| Masalah utama (kalimatku) | `Pengelola bimbel dan orang tua murid mengalami kesulitan dalam memantau jadwal les, kehadiran, serta pembayaran SPP karena pencatatan yang tidak terorganisir dengan baik, terutama saat kegiatan belajar berlangsung dan periode pembayaran tiba.` |
-| Tantangan Bonus | `Rapor progres sederhana per murid dari nilai latihan` |
+| Nomor kasus | 19 |
+| Jenis UMKM | Les privat/bimbel kecil |
+| Kelompok kasus | Member, tagihan & loyalitas |
+| Masalah utama (bank kasus) | Jadwal, absensi & SPP murid berantakan |
+| Masalah utama (kalimatku) | Pengelola bimbel dan orang tua murid mengalami kesulitan dalam memantau jadwal les, kehadiran, serta pembayaran SPP karena pencatatan yang tidak terorganisir dengan baik, terutama saat kegiatan belajar berlangsung dan periode pembayaran tiba. |
+| Tantangan Bonus | Rapor progres sederhana per murid dari nilai latihan |
 
 ## 3. Data lapangan: rencana dan realisasi
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `narasumber`
+Jalur yang saya pilih: narasumber
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `Pemilik/pengelola bimbel` | `Pengelola UMKM bimbingan belajar yang menjadi objek penelitian` | `<isi: tatap muka, PTS−4>` | `<isi: belum / selesai, lihat docs/01>` |
-| N2 | `Guru/tutor bimbel` | `Mengelola kegiatan belajar dan mencatat kehadiran murid` | `<isi: rencana>` | `<isi: realisasi>` |
-| N3 | `Orang tua murid` | `Pihak yang menerima informasi jadwal dan melakukan pembayaran SPP` | `<isi: rencana>` | `<isi: realisasi>` |
+| N1 | Pemilik/pengelola bimbel | Pengelola UMKM bimbingan belajar yang menjadi objek penelitian` | tatap muka, PTS−4 | belum |
+| N2 | Guru/tutor bimbel | Mengelola kegiatan belajar dan mencatat kehadiran murid | tatap muka, belum | belum |
+| N3 | Orang tua murid | Pihak yang menerima informasi jadwal dan melakukan pembayaran SPP | tatap muka, PTS-4 | belum |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
