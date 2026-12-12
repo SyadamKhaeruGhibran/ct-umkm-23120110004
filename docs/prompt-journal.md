@@ -146,30 +146,100 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
+| PTS | 5 | J01, J04, J05 | Pattern Recognition, Evaluation, Decomposition, Algorithm Design |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 
 ### Fase PTS
 
-Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
+#### J01 · Menyusun pertanyaan wawancara narasumber
 
-#### J01 · `<isi: judul singkat>`
+**Tanggal:** 11 Desember 2026, minggu PTS−4
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
-
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** Mendapatkan daftar pertanyaan wawancara untuk narasumber UMKM les privat/bimbel kecil di `docs/01-data-lapangan.md`.
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: ChatGPT) buatkan saya pertanyaan wawancara yang sesuai dengan bank kasus yang saya pilih yaitu les privat bimbel
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+**Ringkasan jawaban AI:** ChatGPT menghasilkan daftar pertanyaan wawancara yang masih terlalu umum dan belum diarahkan pada kejadian nyata di operasional bimbel kecil, sehingga kurang relevan dengan kondisi kasus di lapangan.
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Penilaian saya:** kurang
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Koreksi & alasan:** Sesuai aturan *The Mom Test* di `docs/01-data-lapangan.md` (bagian 2.1), pertanyaan harus menanyakan kejadian spesifik yang sudah terjadi, bukan pendapat atau pertanyaan umum, dan minimal 5 pertanyaan per narasumber (`N1` pengelola, `N2` tutor, `N3` orang tua murid). Pertanyaan kemudian disusun ulang menjadi 5 pertanyaan kejadian nyata per narasumber dan diuji langsung lewat wawancara dengan `N1`–`N3`, yang berhasil mengungkap fakta lapangan nyata (pembayaran TF bulanan lupa kirim bukti di `N1` No. 4 dan konfirmasi ulang kartu iuran di `N3` No. 3). Hasil koreksi dipakai di `docs/01-data-lapangan.md`.
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+**Pilar CT:** Pattern Recognition
+
+#### J02 · Memeriksa kelayakan 13 pertanyaan wawancara buatan sendiri
+
+**Tanggal:** 11 Desember 2026, minggu PTS−4
+
+**Tujuan:** Memeriksa apakah draf pertanyaan wawancara untuk `N1` (5 pertanyaan), `N2` (4 pertanyaan), dan `N3` (4 pertanyaan) sudah memenuhi syarat `docs/01-data-lapangan.md`.
+
+**Prompt:**
+
+> (tool AI: Antigravity) pertanyaan yang saya buat ini masih sesuai ga? [daftar 5 pertanyaan N1, 4 pertanyaan N2, dan 4 pertanyaan N3]
+
+**Ringkasan jawaban AI:** AI menilai daftar pertanyaan masih perlu diperbaiki karena `N2` dan `N3` baru berjumlah 4 pertanyaan (kurang dari minimum 5), serta menandai pertanyaan keinginan masa depan seperti *"Informasi apa yang paling dibutuhkan..."* (`N1` No. 5) dan *"Informasi apa yang ingin diperoleh..."* (`N3` No. 4), lalu memberikan versi revisi masing-masing 5 pertanyaan kejadian nyata.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Penilaian AI terbukti sesuai dengan daftar cek di `docs/01-data-lapangan.md` baris 15 & 131 (minimal 5 pertanyaan kejadian nyata per narasumber, bukan pendapat/keinginan). Daftar pertanyaan hasil revisi langsung digunakan dalam wawancara dengan `N1`, `N2`, dan `N3` di `docs/01-data-lapangan.md`.
+
+**Pilar CT:** Evaluation
+
+#### J03 · Menyusun pohon masalah dari hasil wawancara
+
+**Tanggal:** 12 Desember 2026, minggu PTS−3
+
+**Tujuan:** Memecah masalah utama bimbel menjadi diagram pohon masalah Mermaid (`flowchart TD`) beserta bukti dari data lapangan di `docs/02-decomposition.md`.
+
+**Prompt:**
+
+> (tool AI: Antigravity) lanjut isi decomposition.mdnya
+
+**Ringkasan jawaban AI:** AI mengisi tabel Fitur Wajib (`Jadwal les`, `presensi`, `status SPP per murid`), menyusun pohon masalah `flowchart TD` dengan 1 akar masalah yang menyebut pihak yang rugi dan waktunya, 3 cabang tingkat 1, masing-masing 2 anak di tingkat 2, turun hingga tingkat 3 dengan label `(FW1)`–`(FW3)`, dan tabel bukti dari `01`.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Setelah diperiksa terhadap syarat di `docs/02-decomposition.md` bagian 1 dan bukti `N1`–`N3` di `docs/01-data-lapangan.md`, jumlah node, penomoran tingkat, label FW, serta rujukan bukti (`N1` No. 1–5, `N2` No. 1–4, `N3` No. 2–5) sudah cocok tanpa ada klaim yang dikarang. Hasilnya langsung dipakai di `docs/02-decomposition.md`.
+
+**Pilar CT:** Decomposition
+
+#### J04 · Deteksi bentrok jadwal sesi privat pada FW1
+
+**Tanggal:** 12 Desember 2026, minggu PTS−1
+
+**Tujuan:** Merancang pseudocode `SIMPAN_JADWAL_LES` (FW1) di `docs/04-algorithm.md` untuk mencegah jadwal bentrok.
+
+**Prompt:**
+
+> (tool AI: Antigravity) lanjut algorithm.md
+
+**Ringkasan jawaban AI:** AI menyusun pseudocode `SIMPAN_JADWAL_LES` yang mengecek jadwal bentrok hanya ketika `j.idMurid == idMurid`, `j.tanggal == tanggal`, dan `j.jamMulai == jamMulai` sama.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:** Kondisi tersebut hanya mencegah duplikasi jadwal untuk murid yang sama, tetapi gagal menolak dua murid berbeda yang sama-sama memesan kelas `privat` di tanggal dan jam yang sama. Saat diuji memakai Node.js dengan `M-001` (`privat`, `2026-12-14`, `15:30`) lalu menambahkan `M-002` (`privat`, `2026-12-14`, `15:30`), fungsi awal mengembalikan `{ ok: true }`. Setelah dikoreksi agar waktu yang sama ditolak jika `j.idMurid == idMurid ATAU jenisSesi == "privat" ATAU j.jenisSesi == "privat"` (sedangkan kelas `reguler` beda murid tetap diizinkan), uji `assert.strictEqual` menghasilkan galat `"Jadwal bentrok pada tanggal dan jam tersebut"` dan mencetak `semua uji koreksi lulus`. Koreksi dipakai di `docs/04-algorithm.md` (FW1 dan kasus tepi `K3`).
+
+**Pilar CT:** Algorithm Design
+
+#### J05 · Perhitungan tagihan SPP skema bulanan pada FW3
+
+**Tanggal:** 12 Desember 2026, minggu PTS−1
+
+**Tujuan:** Merancang pseudocode `HITUNG_DAN_TANDAI_SPP` (FW3) di `docs/04-algorithm.md` agar sesuai aturan pembayaran bimbel di lapangan.
+
+**Prompt:**
+
+> (tool AI: Antigravity) lanjut algorithm.md
+
+**Ringkasan jawaban AI:** AI memisahkan rumus `totalTagihan`: jika `skemaSpp == "per_pertemuan"` dikalikan `jumlahPertemuan * tarifSpp`, sedangkan jika `bulanan` langsung memakai `tarifSpp` tanpa dikalikan jumlah pertemuan.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:** Berdasarkan jawaban `N1` No. 3 & 5 di `docs/01-data-lapangan.md`, wali murid yang meminta pembayaran bulanan via transfer (TF) pun nominal SPP-nya tetap dihitung berdasarkan jumlah pertemuan anak dari buku dan kartu absen. Pada uji Node.js untuk murid `bulanan` dengan `tarifSpp = 50000` dan `3` kali hadir, fungsi awal menghasilkan `50000`, sedangkan rumus koreksi (`jumlahPertemuan * tarifSpp`) menghasilkan `150000` (`semua uji koreksi lulus`). Koreksi dipakai di `docs/04-algorithm.md` (FW3 dan kasus tepi `K7`).
+
+**Pilar CT:** Evaluation
 
 ### Fase PAS
 
