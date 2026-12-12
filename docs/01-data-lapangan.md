@@ -191,7 +191,7 @@ Kutipan langsung: "Pencatatan nilai ada di setiap pertemuan saat anak-anak menge
 |---|---|
 | Peran | Orang tua murid |
 | Hubungan dengan kasus | Pihak yang memantau jadwal les dan kehadiran anak serta melakukan pembayaran SPP |
-| Cara dan lama | ya, 5 menit |
+| Cara dan lama | chat, 5 menit |
 | Izin | ya (tertulis di chat) |
 
 | No | Pertanyaan | Jawaban ringkas |
@@ -203,33 +203,6 @@ Kutipan langsung: "Pencatatan nilai ada di setiap pertemuan saat anak-anak menge
 | 5 | Saat anak tidak hadir les terakhir kali, bagaimana proses izinnya dan apakah jadwal penggantinya tercatat dengan jelas? | Saat tidak bisa hadir (misalnya berhalangan mengikuti exam yang sudah dijadwalkan), orang tua melapor izin ke tutor, lalu diberikan jadwal pengganti untuk keesokan harinya lengkap dengan jamnya sehingga informasinya cukup jelas. |
 
 Kutipan langsung: "Bulan lalu, harusnya sudah terbayar kemudian konfirmasi ke pengelola untuk sinkronisasi kembali kartu iuran dan pembukuannya."
-
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
 
 ### 5.4 Temuan awal
 

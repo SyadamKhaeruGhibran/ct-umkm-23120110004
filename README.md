@@ -1,4 +1,4 @@
-# My English Class: `<isi: judul singkat solusi, misalnya "Tiket Servis Digital">`
+# My English Class: Pencatat Jadwal, Presensi & SPP Bimbel
 
 > [!IMPORTANT]
 > **Isi saat kickoff, lalu jadikan commit pertama kamu.** Bagian yang wajib terisi di commit pertama: **1. Identitas**, **2. Kasus**, dan **3. Data lapangan** (kolom "Rencana" saja). Hapus setiap teks `<isi: ...>` seutuhnya (termasuk tanda `< >`), lalu tulis isianmu sendiri di tempatnya. Bagian lain diisi bertahap sesuai minggu di **Timeline**.
@@ -36,9 +36,9 @@ Jalur yang saya pilih: narasumber
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | Pemilik/pengelola bimbel | Pengelola UMKM bimbingan belajar yang menjadi objek penelitian` | tatap muka, PTS−4 | belum |
-| N2 | Guru/tutor bimbel | Mengelola kegiatan belajar dan mencatat kehadiran murid | tatap muka, belum | belum |
-| N3 | Orang tua murid | Pihak yang menerima informasi jadwal dan melakukan pembayaran SPP | tatap muka, PTS-4 | belum |
+| N1 | Pemilik/pengelola bimbel | Pengelola UMKM bimbingan belajar yang menjadi objek penelitian | Wawancara chat, PTS−4 | Selesai (chat 5 menit), lihat docs/01 |
+| N2 | Guru/tutor bimbel | Mengelola kegiatan belajar dan mencatat kehadiran murid | Wawancara chat, PTS−4 | Selesai (chat 7 menit), lihat docs/01 |
+| N3 | Orang tua murid | Pihak yang menerima informasi jadwal dan melakukan pembayaran SPP | Wawancara chat, PTS−4 | Selesai (chat 5 menit), lihat docs/01 |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
@@ -69,16 +69,12 @@ Salin Fitur Wajib dari bank kasus **apa adanya**: setiap butir yang dipisah koma
 
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
-- [ ] **FW1** `<isi: butir pertama Fitur Wajib>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** `<isi: butir kedua>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW3** `<isi: butir ketiga>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **Bonus** `<isi: Tantangan Bonus, opsional>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW1** Jadwal les · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW2** presensi · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW3** status SPP per murid · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **Bonus** Rapor progres sederhana per murid dari nilai latihan · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 
 Jumlah baris FW mengikuti jumlah butir di bank kasus; tambah atau hapus baris kalau jumlahnya bukan tiga. Tantangan Bonus opsional: menambah nilai PAS sampai 10 poin, dengan nilai akhir PAS maksimal 100. Bonus hanya dihitung kalau semua FW berjalan di link live. Centang kotak `[x]` hanya kalau status sudah **Teruji**, lalu ganti `(diisi PAS−2)` dengan kode kasus ujinya, misalnya `U01, U04`.
-
-Contoh satu baris yang sudah selesai (kasus netral, bukan dari bank kasus). Hapus contoh ini setelah kamu paham formatnya:
-
-- [x] **FW1** Tiket servis bernomor · Status: `Teruji` · Kasus uji: `U01, U06`
 
 ## 6. Cara menjalankan di komputer sendiri
 
