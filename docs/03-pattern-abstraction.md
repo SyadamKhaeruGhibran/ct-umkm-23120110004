@@ -128,44 +128,86 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Penyampaian jadwal lewat WhatsApp berjalan rutin tanpa kasus terlewat, dengan mekanisme jadwal pengganti jika murid izin. | 3 dari 3 narasumber memakai grup/chat WA untuk info jadwal dan 0 dari 3 narasumber melaporkan jadwal terlewat; 2 dari 3 narasumber menjelaskan aturan perubahan/jadwal pengganti. | N1 (No. 1), N2 (No. 1, 2, 5), N3 (No. 1, 5) | FW1 (Jadwal les) menyimpan `jenisSesi` (`reguler`, `privat`, `pengganti`), `tanggal`, `jamMulai`, dan `statusJadwal` di satu daftar terpusat agar tutor dan pengelola melihat jadwal yang sama. |
+| P2 | Pencatatan manual ganda di buku pengelola dan kartu murid memicu pencocokan ulang dan risiko pembayaran transfer terlewat. | 3 dari 3 narasumber menyebut penggunaan dua catatan terpisah (buku/pembukuan dan kartu murid); 2 dari 3 narasumber melaporkan kejadian pencocokan ulang dan pembayaran SPP transfer terlewat di catatan bulan lalu. | N1 (No. 2, 3, 4, 5), N2 (No. 2), N3 (No. 2, 3) | FW2 (`PRESENSI`) dan FW3 (`PEMBAYARAN_SPP`) disatukan dalam satu alur data: jumlah pertemuan dihitung langsung dari presensi `hadir`, dan pembayaran mencatat `metodeBayar` (`tunai`/`transfer`) serta status `sudahLunas`. |
+| P3 | Informasi kehadiran harian dan progres latihan murid belum tersedia seketika bagi orang tua. | 2 dari 3 narasumber menunjukkan jeda informasi kepada orang tua: 1 dari 1 orang tua paling sering menanyakan kehadiran lewat chat, dan 1 dari 1 tutor menyampaikan nilai latihan (bintang) baru dilaporkan tiap semester. | N1 (No. 2), N2 (No. 4), N3 (No. 4) | Rekap `statusHadir` pada `PRESENSI` (FW2) langsung menampilkan jumlah hadir per murid, dan atribut `nilaiLatihan` disimpan tiap pertemuan untuk mendukung Tantangan Bonus (rapor progres sederhana). |
 
 ### 5.2 Model data
 
-Diagram (dianjurkan). Ganti nama entitas dan atribut:
-
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    MURID ||--o{ JADWAL : "memiliki"
+    MURID ||--o{ PRESENSI : "dicatat dalam"
+    JADWAL ||--o{ PRESENSI : "menghasilkan"
+    MURID ||--o{ PEMBAYARAN_SPP : "membayar"
+    MURID {
+        string idMurid PK "M-001, unik"
+        string panggilan "Murid A"
+        string jenisProgram "reguler atau privat"
+        string skemaSpp "per_pertemuan atau bulanan"
+        int tarifSpp "tarif dasar"
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    JADWAL {
+        string idJadwal PK "J-001, unik"
+        string idMurid "pemilik jadwal"
+        string jenisSesi "reguler, privat, atau pengganti"
+        date tanggal
+        string jamMulai "contoh: 15:30"
+        string statusJadwal "terjadwal, selesai, atau diganti"
+    }
+    PRESENSI {
+        string idPresensi PK "PR-001, unik"
+        string idMurid
+        string idJadwal
+        date tanggal
+        string statusHadir "hadir, izin, atau alfa"
+        int nilaiLatihan "skor bintang 1-5"
+    }
+    PEMBAYARAN_SPP {
+        string idSpp PK "SPP-001, unik"
+        string idMurid
+        string periode "contoh: 2026-12"
+        int jumlahPertemuan
+        int totalTagihan
+        string metodeBayar "tunai atau transfer"
+        boolean sudahLunas "ya atau tidak"
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas (satu kalimat): Satu murid (`MURID`) memiliki banyak jadwal les (`JADWAL`), banyak catatan kehadiran (`PRESENSI`) yang masing-masing terkait dengan satu jadwal, serta banyak catatan tagihan SPP (`PEMBAYARAN_SPP`).
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| MURID | `idMurid` (PK) | teks | `M-001` | FW1, FW2, FW3, Bonus |
+| MURID | `panggilan` | teks | `Murid A` | FW1, FW2, FW3, Bonus |
+| MURID | `jenisProgram` | teks | `reguler` | FW1, P1 |
+| MURID | `skemaSpp` | teks | `per_pertemuan` | FW3, P2 |
+| MURID | `tarifSpp` | angka | `50000` | FW3, P2 |
+| JADWAL | `idJadwal` (PK) | teks | `J-001` | FW1, FW2 |
+| JADWAL | `idMurid` | teks | `M-001` | FW1, FW2 |
+| JADWAL | `jenisSesi` | teks | `reguler` | FW1, P1 |
+| JADWAL | `tanggal` | tanggal | `2026-12-14` | FW1 |
+| JADWAL | `jamMulai` | teks | `15:30` | FW1, P1 |
+| JADWAL | `statusJadwal` | teks | `terjadwal` | FW1 |
+| PRESENSI | `idPresensi` (PK) | teks | `PR-001` | FW2, P2 |
+| PRESENSI | `idMurid` | teks | `M-001` | FW2, FW3, Bonus |
+| PRESENSI | `idJadwal` | teks | `J-001` | FW2 |
+| PRESENSI | `tanggal` | tanggal | `2026-12-14` | FW2, FW3 |
+| PRESENSI | `statusHadir` | teks | `hadir` | FW2, FW3, P2, P3 |
+| PRESENSI | `nilaiLatihan` | angka | `5` | Bonus, P3 |
+| PEMBAYARAN_SPP | `idSpp` (PK) | teks | `SPP-001` | FW3, P2 |
+| PEMBAYARAN_SPP | `idMurid` | teks | `M-001` | FW3, P2 |
+| PEMBAYARAN_SPP | `periode` | teks | `2026-12` | FW3, P2 |
+| PEMBAYARAN_SPP | `jumlahPertemuan` | angka | `4` | FW3, P2 |
+| PEMBAYARAN_SPP | `totalTagihan` | angka | `200000` | FW3 |
+| PEMBAYARAN_SPP | `metodeBayar` | teks | `transfer` | FW3, P2 |
+| PEMBAYARAN_SPP | `sudahLunas` | ya/tidak | `ya` | FW3, P2 |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| Integrasi pengiriman pengingat otomatis ke WhatsApp | P1 (`3 dari 3 narasumber` di `01`): penyampaian pengingat H-1 reguler dan H-1 jam privat di WhatsApp sudah berjalan tanpa jadwal terlewat, dan tidak diminta oleh FW1–FW3. |
+| Unggah file gambar bukti transfer SPP di aplikasi | Aplikasi statis di browser (`localStorage`) tidak menyimpan berkas gambar; kendala P2 diatasi dengan mencatat `metodeBayar` (`tunai`/`transfer`) dan status `sudahLunas` pada FW3. |
+| Data pribadi lengkap (nama lengkap murid/orang tua, nomor HP, alamat) | Aturan privasi repo publik melarang penyimpanan data pribadi nyata, dan FW1–FW3 cukup mengenali murid melalui `idMurid` dan kode `panggilan`. |
+| Penggajian dan jadwal honor guru/tutor | Tidak termasuk dalam FW1–FW3 maupun Tantangan Bonus, serta tidak muncul sebagai masalah dalam wawancara N1–N3 di `01`. |
