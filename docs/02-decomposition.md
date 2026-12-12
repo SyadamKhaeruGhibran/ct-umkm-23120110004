@@ -96,35 +96,38 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | Jadwal les |
+| FW2 | presensi |
+| FW3 | status SPP per murid |
 
 ### 5.2 Pohon masalah
 
-Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini adalah batas minimum.
-
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+    R["Pengelola bimbel dan orang tua murid kesulitan memantau jadwal les, kehadiran, serta pembayaran SPP karena pencatatan tidak terorganisir saat kegiatan belajar berlangsung dan periode pembayaran tiba"]
+    R --> A["1. Pengaturan jadwal les"]
+    R --> B["2. Pencatatan presensi murid"]
+    R --> C["3. Pengelolaan pembayaran SPP"]
+    A --> A1["1.1 Kelola jadwal reguler, privat, dan jadwal pengganti"]
+    A --> A2["1.2 Sampaikan pengingat jadwal ke tutor dan wali murid"]
+    A1 --> A11["1.1.1 Catat dan tampilkan daftar jadwal les per kelas atau murid (FW1)"]
+    A2 --> A21["1.2.1 Kirim pengingat H-1 reguler atau H-1 jam privat lewat WhatsApp"]
+    B --> B1["2.1 Catat kehadiran murid pada setiap pertemuan"]
+    B --> B2["2.2 Sampaikan rekap kehadiran dan progres latihan ke orang tua"]
+    B1 --> B11["2.1.1 Simpan presensi harian dan hitung total pertemuan per murid (FW2)"]
+    B2 --> B21["2.2.1 Catat nilai latihan bintang dan tampilkan riwayat kehadiran anak"]
+    C --> C1["3.1 Hitung tagihan SPP sesuai jumlah pertemuan atau paket bulanan"]
+    C --> C2["3.2 Cocokkan bukti transfer dengan pembukuan pengelola"]
+    C1 --> C11["3.1.1 Tandai status SPP lunas atau belum bayar per murid (FW3)"]
+    C2 --> C21["3.2.1 Konfirmasi ulang pembayaran transfer yang belum tercatat ke wali murid"]
+    classDef fw fill:#e6f4ea,stroke:#1e7d32,color:#000
+    class A11,B11,C11 fw
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. Pengaturan jadwal les | N1 (No. 1: jadwal kelas reguler Sabtu–Minggu dan privat masih dikelola lewat grup/chat WA dengan pengingat H-1 dan H-1 jam); N2 (No. 1: info jadwal diterima lewat grup WA); N3 (No. 5: izin tidak ikut exam memerlukan penjadwalan pengganti untuk hari berikutnya) |
+| 2. Pencatatan presensi murid | N1 (No. 2: absensi dicatat ganda di buku absen pengelola dan kartu absen murid); N2 (No. 2 & 4: absen dicatat manual dan nilai latihan sistem bintang baru disampaikan tiap semester); N3 (No. 4: orang tua paling sering menanyakan kehadiran anak lewat chat) |
+| 3. Pengelolaan pembayaran SPP | N1 (No. 3, 4, 5: pembayaran SPP bulanan via TF ada yang lupa kirim bukti sehingga terlewat di catatan dan pengelola harus menghitung ulang pertemuan); N3 (No. 2 & 3: bulan lalu SPP yang harusnya terbayar perlu konfirmasi ulang untuk menyinkronkan kartu iuran dengan pembukuan) |
