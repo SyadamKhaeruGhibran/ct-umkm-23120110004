@@ -141,50 +141,201 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<isi: nama fitur>`
+### FW1 · Jadwal les
 
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:** `idMurid` (teks), `jenisSesi` (teks: `reguler` / `privat` / `pengganti`), `tanggal` (tanggal), `jamMulai` (teks), tabel `MURID`, tabel `JADWAL`.
+**Output:** Baris jadwal baru pada `JADWAL` dengan `statusJadwal` = `terjadwal`, atau pesan galat.
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
+    S(["Mulai"]) --> I["Baca idMurid, jenisSesi, tanggal, jamMulai"]
+    I --> D1{"idMurid ada di MURID?"}
+    D1 -- "Tidak" --> E1["Tampilkan galat: Murid tidak ditemukan"]
+    E1 --> X(["Selesai"])
+    D1 -- "Ya" --> D2{"tanggal atau jamMulai kosong, atau jenisSesi tidak valid?"}
+    D2 -- "Ya" --> E2["Tampilkan galat: Lengkapi tanggal, jam, dan jenis sesi"]
+    E2 --> X
+    D2 -- "Tidak" --> D3{"Sudah ada jadwal aktif di JADWAL pada idMurid, tanggal, jamMulai sama?"}
+    D3 -- "Ya" --> E3["Tampilkan galat: Jadwal bentrok pada tanggal dan jam tersebut"]
+    E3 --> X
+    D3 -- "Tidak" --> A1["Buat idJadwal baru dan set statusJadwal ← terjadwal"]
+    A1 --> A2["Simpan baris baru ke JADWAL"]
+    A2 --> O["Tampilkan data jadwal tersimpan"]
+    O --> X
 ```
 
 **Pseudocode**
 
 ```text
-NAMA_PROSES(input)
-  isi
+SIMPAN_JADWAL_LES(idMurid, jenisSesi, tanggal, jamMulai, MURID, JADWAL)
+  JIKA idMurid tidak ada di MURID MAKA
+    KEMBALIKAN galat "Murid tidak ditemukan"
+  JIKA tanggal kosong ATAU jamMulai kosong ATAU jenisSesi bukan salah satu dari ["reguler", "privat", "pengganti"] MAKA
+    KEMBALIKAN galat "Lengkapi tanggal, jam, dan jenis sesi"
+  UNTUK SETIAP j DALAM JADWAL
+    JIKA j.idMurid == idMurid DAN j.tanggal == tanggal DAN j.jamMulai == jamMulai DAN j.statusJadwal != "diganti" MAKA
+      KEMBALIKAN galat "Jadwal bentrok pada tanggal dan jam tersebut"
+  idJadwal ← BUAT_ID_JADWAL_BARU(JADWAL)
+  jadwalBaru ← { idJadwal, idMurid, jenisSesi, tanggal, jamMulai, statusJadwal: "terjadwal" }
+  SIMPAN jadwalBaru ke JADWAL
+  KEMBALIKAN jadwalBaru
 ```
 
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+| K1 | `tanggal` atau `jamMulai` dikosongkan | Galat "Lengkapi tanggal, jam, dan jenis sesi"; jadwal tidak disimpan | Validasi kelengkapan jadwal (P1) |
+| K2 | `idMurid` = `M-001` sudah punya jadwal `2026-12-14` jam `15:30` berstatus `terjadwal`, lalu dimasukkan lagi di tanggal & jam yang sama | Galat "Jadwal bentrok pada tanggal dan jam tersebut" | Mencegah jadwal bentrok (P1) |
 
-### FW2 · `<isi: nama fitur>`
+### FW2 · presensi
 
-`<isi: salin empat bagian seperti FW1>`
+**Input:** `idJadwal` (teks), `idMurid` (teks), `statusHadir` (teks: `hadir` / `izin` / `alfa`), `nilaiLatihan` (angka 0–5), tabel `JADWAL`, tabel `PRESENSI`.
+**Output:** Baris presensi baru pada `PRESENSI`, pembaruan `statusJadwal`, dan `totalHadir` murid, atau pesan galat.
 
-### FW3 · `<isi: nama fitur>`
+**Flowchart**
 
-`<isi: salin empat bagian seperti FW1>`
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca idJadwal, idMurid, statusHadir, nilaiLatihan"]
+    I --> D1{"idJadwal ada di JADWAL dan idMurid cocok?"}
+    D1 -- "Tidak" --> E1["Tampilkan galat: Jadwal atau murid tidak ditemukan"]
+    E1 --> X(["Selesai"])
+    D1 -- "Ya" --> D2{"Sudah ada presensi untuk idJadwal dan idMurid ini?"}
+    D2 -- "Ya" --> E2["Tampilkan galat: Presensi untuk jadwal ini sudah dicatat"]
+    E2 --> X
+    D2 -- "Tidak" --> D3{"statusHadir valid dan nilaiLatihan antara 0 sampai 5?"}
+    D3 -- "Tidak" --> E3["Tampilkan galat: Status hadir atau nilai latihan tidak valid"]
+    E3 --> X
+    D3 -- "Ya" --> A1["Simpan baris baru ke PRESENSI"]
+    A1 --> D4{"statusHadir sama dengan izin?"}
+    D4 -- "Ya" --> A2["Ubah statusJadwal menjadi diganti"]
+    D4 -- "Tidak" --> A3["Ubah statusJadwal menjadi selesai"]
+    A2 --> A4["Hitung totalHadir dari PRESENSI untuk idMurid"]
+    A3 --> A4
+    A4 --> O["Tampilkan presensi tersimpan dan totalHadir"]
+    O --> X
+```
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+**Pseudocode**
 
-Input yang dicoba: `<isi>`
+```text
+CATAT_PRESENSI(idJadwal, idMurid, statusHadir, nilaiLatihan, JADWAL, PRESENSI)
+  JIKA idJadwal tidak ada di JADWAL ATAU JADWAL[idJadwal].idMurid != idMurid MAKA
+    KEMBALIKAN galat "Jadwal atau murid tidak ditemukan"
+  UNTUK SETIAP p DALAM PRESENSI
+    JIKA p.idJadwal == idJadwal DAN p.idMurid == idMurid MAKA
+      KEMBALIKAN galat "Presensi untuk jadwal ini sudah dicatat"
+  JIKA statusHadir bukan salah satu dari ["hadir", "izin", "alfa"] ATAU nilaiLatihan < 0 ATAU nilaiLatihan > 5 MAKA
+    KEMBALIKAN galat "Status hadir atau nilai latihan tidak valid"
+  idPresensi ← BUAT_ID_PRESENSI_BARU(PRESENSI)
+  tanggal ← JADWAL[idJadwal].tanggal
+  SIMPAN { idPresensi, idMurid, idJadwal, tanggal, statusHadir, nilaiLatihan } ke PRESENSI
+  JIKA statusHadir == "izin" MAKA
+    JADWAL[idJadwal].statusJadwal ← "diganti"
+  SELAIN ITU
+    JADWAL[idJadwal].statusJadwal ← "selesai"
+  totalHadir ← 0
+  UNTUK SETIAP p DALAM PRESENSI
+    JIKA p.idMurid == idMurid DAN p.statusHadir == "hadir" MAKA
+      totalHadir ← totalHadir + 1
+  KEMBALIKAN { idPresensi, statusJadwal: JADWAL[idJadwal].statusJadwal, totalHadir }
+```
 
-| Langkah | `<variabel 1>` | `<variabel 2>` |
-|---|---|---|
-| `<isi>` | | |
+**Kasus tepi**
 
-Output: `<isi>`
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K3 | Mencatat presensi dua kali untuk `idJadwal` = `J-001` dan `idMurid` = `M-001` | Galat "Presensi untuk jadwal ini sudah dicatat"; jumlah hadir tidak bertambah ganda | Akurasi hitung pertemuan (P2, N1) |
+| K4 | Murid berhalangan dengan `statusHadir` = `izin` dan `nilaiLatihan` = `0` | `statusJadwal` berubah menjadi `diganti`, dan `totalHadir` tidak bertambah | Mekanisme jadwal pengganti saat izin (N3 No. 5) |
+
+### FW3 · status SPP per murid
+
+**Input:** `idMurid` (teks), `periode` (teks, format `YYYY-MM`), `metodeBayar` (teks: `tunai` / `transfer`), `konfirmasiBayar` (ya/tidak), tabel `MURID`, tabel `PRESENSI`, tabel `PEMBAYARAN_SPP`.
+**Output:** Catatan `PEMBAYARAN_SPP` (`idSpp`, `idMurid`, `periode`, `jumlahPertemuan`, `totalTagihan`, `metodeBayar`, `sudahLunas`), atau pesan galat.
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca idMurid, periode, metodeBayar, konfirmasiBayar"]
+    I --> D1{"idMurid ada di MURID?"}
+    D1 -- "Tidak" --> E1["Tampilkan galat: Murid tidak ditemukan"]
+    E1 --> X(["Selesai"])
+    D1 -- "Ya" --> D2{"periode kosong atau metodeBayar bukan tunai atau transfer?"}
+    D2 -- "Ya" --> E2["Tampilkan galat: Lengkapi periode dan metode bayar"]
+    E2 --> X
+    D2 -- "Tidak" --> A1["Set jumlahPertemuan ← 0"]
+    A1 --> L1{"Masih ada baris PRESENSI yang belum dicek?"}
+    L1 -- "Ya" --> D3{"idMurid cocok, bulan tanggal sama dengan periode, dan statusHadir hadir?"}
+    D3 -- "Ya" --> A2["jumlahPertemuan ← jumlahPertemuan + 1"]
+    D3 -- "Tidak" --> L1
+    A2 --> L1
+    L1 -- "Tidak" --> D4{"skemaSpp sama dengan per_pertemuan?"}
+    D4 -- "Ya" --> A3["totalTagihan ← jumlahPertemuan × tarifSpp"]
+    D4 -- "Tidak" --> A4["totalTagihan ← tarifSpp"]
+    A3 --> D5{"konfirmasiBayar sama dengan ya dan totalTagihan > 0?"}
+    A4 --> D5
+    D5 -- "Ya" --> A5["sudahLunas ← ya"]
+    D5 -- "Tidak" --> A6["sudahLunas ← tidak"]
+    A5 --> A7["Simpan atau perbarui PEMBAYARAN_SPP"]
+    A6 --> A7
+    A7 --> O["Tampilkan status SPP murid"]
+    O --> X
+```
+
+**Pseudocode**
+
+```text
+HITUNG_DAN_TANDAI_SPP(idMurid, periode, metodeBayar, konfirmasiBayar, MURID, PRESENSI, PEMBAYARAN_SPP)
+  JIKA idMurid tidak ada di MURID MAKA
+    KEMBALIKAN galat "Murid tidak ditemukan"
+  JIKA periode kosong ATAU metodeBayar bukan salah satu dari ["tunai", "transfer"] MAKA
+    KEMBALIKAN galat "Lengkapi periode dan metode bayar"
+  jumlahPertemuan ← 0
+  UNTUK SETIAP p DALAM PRESENSI
+    JIKA p.idMurid == idMurid DAN AMBIL_BULAN(p.tanggal) == periode DAN p.statusHadir == "hadir" MAKA
+      jumlahPertemuan ← jumlahPertemuan + 1
+  JIKA MURID[idMurid].skemaSpp == "per_pertemuan" MAKA
+    totalTagihan ← jumlahPertemuan * MURID[idMurid].tarifSpp
+  SELAIN ITU
+    totalTagihan ← MURID[idMurid].tarifSpp
+  JIKA konfirmasiBayar == "ya" DAN totalTagihan > 0 MAKA
+    sudahLunas ← "ya"
+  SELAIN ITU
+    sudahLunas ← "tidak"
+  idSpp ← CARI_ATAU_BUAT_ID_SPP(idMurid, periode, PEMBAYARAN_SPP)
+  SIMPAN_ATAU_PERBARUI { idSpp, idMurid, periode, jumlahPertemuan, totalTagihan, metodeBayar, sudahLunas } ke PEMBAYARAN_SPP
+  KEMBALIKAN { idSpp, idMurid, periode, jumlahPertemuan, totalTagihan, metodeBayar, sudahLunas }
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K5 | Murid dengan `skemaSpp` = `per_pertemuan` memiliki `0` presensi `hadir` di `periode` = `2026-12` meski `konfirmasiBayar` = `ya` | `jumlahPertemuan` = `0`, `totalTagihan` = `0`, dan `sudahLunas` = `tidak` (tidak ditandai lunas untuk tagihan nol) | Tagihan per pertemuan mengikuti jumlah hadir (N1 No. 3) |
+| K6 | Pembayaran `metodeBayar` = `transfer` pada periode yang sama ketika bukti transfer belum dikonfirmasi (`konfirmasiBayar` = `tidak`) | `totalTagihan` tetap dihitung dari presensi, tetapi `sudahLunas` = `tidak` agar tidak dianggap lunas sebelum dikonfirmasi | Mencegah pembayaran TF terlewat/salah status (P2, N1 No. 4, N3 No. 3) |
+
+### Uji tangan: FW3 (`HITUNG_DAN_TANDAI_SPP`)
+
+Input yang dicoba: `idMurid` = `M-001` (`skemaSpp` = `per_pertemuan`, `tarifSpp` = `50000`), `periode` = `2026-12`, `metodeBayar` = `transfer`, `konfirmasiBayar` = `ya`, dengan data `PRESENSI`:
+* `PR-001`: `idMurid = M-001`, `tanggal = 2026-12-05`, `statusHadir = hadir`
+* `PR-002`: `idMurid = M-001`, `tanggal = 2026-12-06`, `statusHadir = izin`
+* `PR-003`: `idMurid = M-001`, `tanggal = 2026-12-12`, `statusHadir = hadir`
+* `PR-004`: `idMurid = M-001`, `tanggal = 2026-12-13`, `statusHadir = hadir`
+* `PR-005`: `idMurid = M-002`, `tanggal = 2026-12-13`, `statusHadir = hadir`
+
+| Langkah | `jumlahPertemuan` | `totalTagihan` | `sudahLunas` | Keterangan |
+|---|---|---|---|---|
+| Cek `idMurid`, `periode`, `metodeBayar` | 0 | - | - | Valid (`M-001` ada, `2026-12`, `transfer`) |
+| Cek `PR-001` (`M-001`, `2026-12`, `hadir`) | 1 | - | - | Cocok semua, tambah 1 |
+| Cek `PR-002` (`M-001`, `2026-12`, `izin`) | 1 | - | - | Bukan `hadir`, dilewati |
+| Cek `PR-003` (`M-001`, `2026-12`, `hadir`) | 2 | - | - | Cocok semua, tambah 1 |
+| Cek `PR-004` (`M-001`, `2026-12`, `hadir`) | 3 | - | - | Cocok semua, tambah 1 |
+| Cek `PR-005` (`M-002`, `2026-12`, `hadir`) | 3 | - | - | `idMurid` bukan `M-001`, dilewati |
+| Hitung tagihan (`skemaSpp` = `per_pertemuan`) | 3 | 150000 | - | `3 * 50000` |
+| Cek `konfirmasiBayar` = `ya` dan `totalTagihan > 0` | 3 | 150000 | `ya` | Status diset lunas |
+
+Output: `{ idSpp: "SPP-001", idMurid: "M-001", periode: "2026-12", jumlahPertemuan: 3, totalTagihan: 150000, metodeBayar: "transfer", sudahLunas: "ya" }`.
