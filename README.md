@@ -204,12 +204,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | Antigravity (Gemini), ChatGPT |
+| Saya pakai untuk | Memeriksa dan merevisi pertanyaan wawancara The Mom Test, menyusun pohon masalah, memetakan pola dan model data, serta merancang dan menguji pseudocode FW1–FW3 |
+| Tidak saya pakai untuk | Mengarang jawaban narasumber, kutipan wawancara, atau temuan lapangan |
+| Jumlah entri journal / kesalahan AI ditemukan | 5 entri / 3 kesalahan |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: Saya memahami seluruh isi dokumen blueprint di repo ini (data lapangan, pohon masalah, model data, dan logika setiap Fitur Wajib) serta siap menjelaskannya tanpa bantuan AI.
 
 ## 12. Privasi
 
