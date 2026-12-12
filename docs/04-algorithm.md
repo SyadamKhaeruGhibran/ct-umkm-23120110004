@@ -157,7 +157,7 @@ flowchart TD
     D1 -- "Ya" --> D2{"tanggal atau jamMulai kosong, atau jenisSesi tidak valid?"}
     D2 -- "Ya" --> E2["Tampilkan galat: Lengkapi tanggal, jam, dan jenis sesi"]
     E2 --> X
-    D2 -- "Tidak" --> D3{"Sudah ada jadwal aktif di JADWAL pada idMurid, tanggal, jamMulai sama?"}
+    D2 -- "Tidak" --> D3{"Ada jadwal aktif pada tanggal dan jamMulai sama untuk idMurid yang sama atau melibatkan sesi privat?"}
     D3 -- "Ya" --> E3["Tampilkan galat: Jadwal bentrok pada tanggal dan jam tersebut"]
     E3 --> X
     D3 -- "Tidak" --> A1["Buat idJadwal baru dan set statusJadwal ← terjadwal"]
@@ -175,8 +175,9 @@ SIMPAN_JADWAL_LES(idMurid, jenisSesi, tanggal, jamMulai, MURID, JADWAL)
   JIKA tanggal kosong ATAU jamMulai kosong ATAU jenisSesi bukan salah satu dari ["reguler", "privat", "pengganti"] MAKA
     KEMBALIKAN galat "Lengkapi tanggal, jam, dan jenis sesi"
   UNTUK SETIAP j DALAM JADWAL
-    JIKA j.idMurid == idMurid DAN j.tanggal == tanggal DAN j.jamMulai == jamMulai DAN j.statusJadwal != "diganti" MAKA
-      KEMBALIKAN galat "Jadwal bentrok pada tanggal dan jam tersebut"
+    JIKA j.tanggal == tanggal DAN j.jamMulai == jamMulai DAN j.statusJadwal != "diganti" MAKA
+      JIKA j.idMurid == idMurid ATAU jenisSesi == "privat" ATAU j.jenisSesi == "privat" MAKA
+        KEMBALIKAN galat "Jadwal bentrok pada tanggal dan jam tersebut"
   idJadwal ← BUAT_ID_JADWAL_BARU(JADWAL)
   jadwalBaru ← { idJadwal, idMurid, jenisSesi, tanggal, jamMulai, statusJadwal: "terjadwal" }
   SIMPAN jadwalBaru ke JADWAL
@@ -189,6 +190,7 @@ SIMPAN_JADWAL_LES(idMurid, jenisSesi, tanggal, jamMulai, MURID, JADWAL)
 |---|---|---|---|
 | K1 | `tanggal` atau `jamMulai` dikosongkan | Galat "Lengkapi tanggal, jam, dan jenis sesi"; jadwal tidak disimpan | Validasi kelengkapan jadwal (P1) |
 | K2 | `idMurid` = `M-001` sudah punya jadwal `2026-12-14` jam `15:30` berstatus `terjadwal`, lalu dimasukkan lagi di tanggal & jam yang sama | Galat "Jadwal bentrok pada tanggal dan jam tersebut" | Mencegah jadwal bentrok (P1) |
+| K3 | `M-001` sudah terjadwal `privat` pada `2026-12-14` jam `15:30`, lalu `M-002` juga didaftarkan `privat` pada tanggal & jam yang sama | Galat "Jadwal bentrok pada tanggal dan jam tersebut" (kelas reguler beda murid tetap diperbolehkan) | Mencegah bentrok jadwal privat (P1, koreksi J04) |
 
 ### FW2 · presensi
 
@@ -248,8 +250,8 @@ CATAT_PRESENSI(idJadwal, idMurid, statusHadir, nilaiLatihan, JADWAL, PRESENSI)
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K3 | Mencatat presensi dua kali untuk `idJadwal` = `J-001` dan `idMurid` = `M-001` | Galat "Presensi untuk jadwal ini sudah dicatat"; jumlah hadir tidak bertambah ganda | Akurasi hitung pertemuan (P2, N1) |
-| K4 | Murid berhalangan dengan `statusHadir` = `izin` dan `nilaiLatihan` = `0` | `statusJadwal` berubah menjadi `diganti`, dan `totalHadir` tidak bertambah | Mekanisme jadwal pengganti saat izin (N3 No. 5) |
+| K4 | Mencatat presensi dua kali untuk `idJadwal` = `J-001` dan `idMurid` = `M-001` | Galat "Presensi untuk jadwal ini sudah dicatat"; jumlah hadir tidak bertambah ganda | Akurasi hitung pertemuan (P2, N1) |
+| K5 | Murid berhalangan dengan `statusHadir` = `izin` dan `nilaiLatihan` = `0` | `statusJadwal` berubah menjadi `diganti`, dan `totalHadir` tidak bertambah | Mekanisme jadwal pengganti saat izin (N3 No. 5) |
 
 ### FW3 · status SPP per murid
 
@@ -273,16 +275,13 @@ flowchart TD
     D3 -- "Ya" --> A2["jumlahPertemuan ← jumlahPertemuan + 1"]
     D3 -- "Tidak" --> L1
     A2 --> L1
-    L1 -- "Tidak" --> D4{"skemaSpp sama dengan per_pertemuan?"}
-    D4 -- "Ya" --> A3["totalTagihan ← jumlahPertemuan × tarifSpp"]
-    D4 -- "Tidak" --> A4["totalTagihan ← tarifSpp"]
-    A3 --> D5{"konfirmasiBayar sama dengan ya dan totalTagihan > 0?"}
-    A4 --> D5
-    D5 -- "Ya" --> A5["sudahLunas ← ya"]
-    D5 -- "Tidak" --> A6["sudahLunas ← tidak"]
-    A5 --> A7["Simpan atau perbarui PEMBAYARAN_SPP"]
-    A6 --> A7
-    A7 --> O["Tampilkan status SPP murid"]
+    L1 -- "Tidak" --> A3["totalTagihan ← jumlahPertemuan × tarifSpp"]
+    A3 --> D4{"konfirmasiBayar sama dengan ya dan totalTagihan > 0?"}
+    D4 -- "Ya" --> A4["sudahLunas ← ya"]
+    D4 -- "Tidak" --> A5["sudahLunas ← tidak"]
+    A4 --> A6["Simpan atau perbarui PEMBAYARAN_SPP"]
+    A5 --> A6
+    A6 --> O["Tampilkan status SPP murid"]
     O --> X
 ```
 
@@ -298,10 +297,7 @@ HITUNG_DAN_TANDAI_SPP(idMurid, periode, metodeBayar, konfirmasiBayar, MURID, PRE
   UNTUK SETIAP p DALAM PRESENSI
     JIKA p.idMurid == idMurid DAN AMBIL_BULAN(p.tanggal) == periode DAN p.statusHadir == "hadir" MAKA
       jumlahPertemuan ← jumlahPertemuan + 1
-  JIKA MURID[idMurid].skemaSpp == "per_pertemuan" MAKA
-    totalTagihan ← jumlahPertemuan * MURID[idMurid].tarifSpp
-  SELAIN ITU
-    totalTagihan ← MURID[idMurid].tarifSpp
+  totalTagihan ← jumlahPertemuan * MURID[idMurid].tarifSpp
   JIKA konfirmasiBayar == "ya" DAN totalTagihan > 0 MAKA
     sudahLunas ← "ya"
   SELAIN ITU
@@ -315,8 +311,8 @@ HITUNG_DAN_TANDAI_SPP(idMurid, periode, metodeBayar, konfirmasiBayar, MURID, PRE
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K5 | Murid dengan `skemaSpp` = `per_pertemuan` memiliki `0` presensi `hadir` di `periode` = `2026-12` meski `konfirmasiBayar` = `ya` | `jumlahPertemuan` = `0`, `totalTagihan` = `0`, dan `sudahLunas` = `tidak` (tidak ditandai lunas untuk tagihan nol) | Tagihan per pertemuan mengikuti jumlah hadir (N1 No. 3) |
-| K6 | Pembayaran `metodeBayar` = `transfer` pada periode yang sama ketika bukti transfer belum dikonfirmasi (`konfirmasiBayar` = `tidak`) | `totalTagihan` tetap dihitung dari presensi, tetapi `sudahLunas` = `tidak` agar tidak dianggap lunas sebelum dikonfirmasi | Mencegah pembayaran TF terlewat/salah status (P2, N1 No. 4, N3 No. 3) |
+| K6 | Murid dengan `skemaSpp` = `per_pertemuan` memiliki `0` presensi `hadir` di `periode` = `2026-12` meski `konfirmasiBayar` = `ya` | `jumlahPertemuan` = `0`, `totalTagihan` = `0`, dan `sudahLunas` = `tidak` (tidak ditandai lunas untuk tagihan nol) | Tagihan per pertemuan mengikuti jumlah hadir (N1 No. 3) |
+| K7 | Murid dengan `skemaSpp` = `bulanan` (`tarifSpp` = `50000`) dan `metodeBayar` = `transfer` hadir `3` kali saat bukti belum dikonfirmasi (`konfirmasiBayar` = `tidak`) | `totalTagihan` = `150000` (sesuai `jumlahPertemuan`, bukan flat), dan `sudahLunas` = `tidak` sebelum dikonfirmasi | Aturan SPP bulanan TF tetap per pertemuan & mencegah status salah (P2, N1 No. 3–4, koreksi J05) |
 
 ### Uji tangan: FW3 (`HITUNG_DAN_TANDAI_SPP`)
 
