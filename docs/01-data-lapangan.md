@@ -143,7 +143,7 @@ A (narasumber)
 
 ### 5.2 Sumber dan izin
 
-Data dikumpulkan melalui wawancara langsung secara daring (chat) dengan 3 narasumber nyata dari UMKM bimbingan belajar kecil pada minggu PTS−4: N1 (pemilik/pengelola bimbel, sekitar 5 menit), N2 (guru/tutor bimbel, sekitar 7 menit), dan N3 (orang tua murid, sekitar 5 menit). Sebelum wawancara dimulai, ketiga narasumber telah diberi penjelasan bahwa data digunakan untuk tugas kuliah di repositori publik tanpa mencantumkan nama asli maupun data pribadi, dan seluruhnya memberikan izin tertulis di chat (`Izin: ya (tertulis di chat)`).
+Data dikumpulkan melalui wawancara langsung secara daring (chat) dengan 3 narasumber nyata dari UMKM bimbingan belajar kecil (My English Class) pada minggu PTS−4: N1 (pemilik/pengelola bimbel, sekitar 5 menit), N2 (guru/tutor bimbel, sekitar 7 menit), dan N3 (orang tua murid, sekitar 5 menit). Sebelum wawancara dimulai, ketiga narasumber telah diberi penjelasan bahwa data digunakan untuk tugas kuliah di repositori publik tanpa mencantumkan nama asli maupun data pribadi, dan seluruhnya memberikan izin tertulis di chat (`Izin: ya (tertulis di chat)`). Pemilik (N1) juga mengizinkan pencantuman nama usaha `My English Class` pada repositori.
 
 ### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
 
